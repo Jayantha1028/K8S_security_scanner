@@ -66,8 +66,11 @@ all = [
     "pyflakes>=3.0",
 ]
 
+[tool.setuptools]
+package-dir = {"" = "src"}
+
 [tool.setuptools.packages.find]
-where = ["."]
+where = ["src"]
 include = ["k8s_scanner*"]
 exclude = ["tests*"]
 

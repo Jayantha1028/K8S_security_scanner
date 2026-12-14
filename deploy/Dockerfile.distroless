@@ -33,5 +33,5 @@ ENV PYTHONPATH="/app:/app/pkgs" \
 # Non-root user 65532 built into distroless
 USER 65532:65532
 
-ENTRYPOINT ["/usr/bin/python3", "/app/cli.py"]
+ENTRYPOINT ["/usr/bin/python3", "/app/src/cli.py"]
 CMD ["agent", "--watch", "--interval", "60"]

@@ -4,10 +4,10 @@ install:
 	pip install -e .
 
 test:
-	python3 -m unittest discover tests -v
+	PYTHONPATH=src python3 -m unittest discover tests -v
 
 benchmark:
-	python3 cli.py benchmark --markdown
+	PYTHONPATH=src python3 src/cli.py benchmark --markdown
 
 lint:
 	python3 -m flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics || true

@@ -38,7 +38,7 @@ USER 10001:10001
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONPATH=/app \
+    PYTHONPATH=/app/src \
     PATH="/app/bin:${PATH}" \
     TMPDIR=/tmp
 
@@ -46,5 +46,5 @@ ENV PYTHONUNBUFFERED=1 \
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
     CMD ["python3", "-c", "import sys; sys.exit(0)"]
 
-ENTRYPOINT ["python3", "/app/cli.py"]
+ENTRYPOINT ["python3", "/app/src/cli.py"]
 CMD ["agent", "--watch", "--interval", "60"]

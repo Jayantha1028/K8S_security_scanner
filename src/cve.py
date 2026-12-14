@@ -115,6 +115,7 @@ KNOWN_IMAGE_CVE_DB: Dict[str, List[CVEEntry]] = {
 # Dynamically load extended offline CVE database (503 base image snapshot CVEs)
 for _candidate_json in (
     Path(__file__).resolve().parent / "data" / "cve_database.json",
+    Path(__file__).resolve().parents[1] / "data" / "cve_database.json",
     Path(__file__).resolve().parent / "cve_database.json",
     Path(__file__).resolve().parents[1] / "comparator" / "cve_database.json",
 ):

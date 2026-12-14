@@ -18,7 +18,8 @@ setup(
     long_description_content_type="text/markdown",
     author="Kubernetes Native Security Team",
     python_requires=">=3.9",
-    packages=find_packages(exclude=["tests*"]),
+    package_dir={"": "src"},
+    packages=find_packages(where="src", exclude=["tests*"]),
     py_modules=[
         "scanner",
         "attack_graph",

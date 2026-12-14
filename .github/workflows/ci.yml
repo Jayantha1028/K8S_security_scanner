@@ -48,9 +48,9 @@ jobs:
 
       - name: Execute Full Test Suite
         run: |
-          python3 -m unittest discover tests -v
+          PYTHONPATH=src python3 -m unittest discover tests -v
 
       - name: Self-Dogfooding Security Scan
         run: |
-          python3 cli.py scan deploy/k8s/turnkey-operator.yaml --ci-check --min-score 95.0
-          python3 cli.py compliance deploy/k8s/turnkey-operator.yaml --framework all
+          PYTHONPATH=src python3 src/cli.py scan deploy/k8s/turnkey-operator.yaml --ci-check --min-score 95.0
+          PYTHONPATH=src python3 src/cli.py compliance deploy/k8s/turnkey-operator.yaml --framework all
